@@ -983,7 +983,7 @@
 }
 
 .dashboard .mobile-close,
-.dashboard .menu-toggle,
+.dashboard .account-tabs,
 .dashboard .mobile-scrim {
   display: none;
 }
@@ -1039,7 +1039,7 @@
   left: 0;
   transform: translateX(-101%);
   visibility: hidden;
-  transition: transform .2s ease-out, visibility 0s .2s;
+  transition: transform .3s cubic-bezier(.22,1,.36,1), visibility 0s .3s;
   box-shadow: 12px 0 40px #12213a17;
 }
 
@@ -1054,7 +1054,11 @@
   position: fixed;
   inset: 0;
   z-index: 20;
-  background: #13244066;
+  opacity: 0;
+  visibility: hidden;
+  background: #10204266;
+  backdrop-filter: blur(3px);
+  transition: opacity .24s ease, visibility 0s .24s;
   border: 0;
   width: 100%;
   height: 100%;
@@ -1071,14 +1075,6 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-}
-
-.dashboard .menu-toggle {
-  display: flex;
-  background: transparent;
-  border: 0;
-  color: #637592;
-  padding: 3px;
 }
 
 .dashboard .dash-header {

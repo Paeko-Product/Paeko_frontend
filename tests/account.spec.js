@@ -105,7 +105,7 @@ test('scrollbars stay hidden while the page and short sidebar scroll', async ({ 
   await page.setViewportSize({ width, height: 390 });
   await page.goto('/dashboard');
   const menu = page.locator('#account-menu');
-  const trigger = page.getByRole('button', { name: 'Open menu' });
+  const trigger = page.getByRole('button', { name: 'More', exact: true });
   if (width <= 800) {
     await expect(menu).toBeHidden();
     await trigger.click();
@@ -119,4 +119,30 @@ test('scrollbars stay hidden while the page and short sidebar scroll', async ({ 
     await expect(menu).toBeHidden();
     await expect(trigger).toBeFocused();
   }
+});
+
+test('bottom navigation is mobile only and More opens the account drawer', async ({ page }) => {
+  await page.goto('/dashboard');
+  const tabs = page.getByRole('navigation', { name: 'Quick navigation' });
+  if (page.viewportSize().width > 800) {
+    await expect(tabs).toBeHidden();
+    await expect(page.locator('#account-menu')).toBeVisible();
+    return;
+  }
+  await expect(page.locator('.dash-header button')).toHaveCount(0);
+  await expect(tabs.locator('svg')).toHaveCount(4);
+  await expect(tabs).toHaveCSS('position', 'fixed');
+  await expect(tabs).toHaveCSS('bottom', '0px');
+  for (const [label, path] of [['Exchange','trade'], ['Transactions','transactions'], ['Home','dashboard']]) {
+    const link = tabs.getByRole('link', { name: label, exact: true });
+    await link.click();
+    await expect(page).toHaveURL(new RegExp('/' + path + '$'));
+    await expect(link).toHaveAttribute('aria-current','page');
+  }
+  await tabs.getByRole('button', { name: 'More' }).click();
+  const drawer = page.getByRole('dialog', { name: 'Account menu' });
+  await drawer.getByRole('link', { name: 'My profile' }).click();
+  await expect(drawer).toBeHidden();
+  await expect(page.getByLabel('Sign-in email')).toBeVisible();
+  await expect(tabs).toBeVisible();
 });

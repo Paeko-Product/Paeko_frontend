@@ -149,7 +149,8 @@ export default function Dashboard({ user, logout }) {
 
   return (
     <div className="dashboard">
-      <aside id="account-menu" className={`sidebar ${menuOpen ? 'sidebar-visible' : ''}`}>
+      <aside id="account-menu" role={menuOpen ? 'dialog' : undefined}
+        aria-modal={menuOpen || undefined} aria-label="Account menu" className={`sidebar ${menuOpen ? 'sidebar-visible' : ''}`}>
         <div className="sidebar-top">
           <Brand />
           <button
@@ -182,29 +183,26 @@ export default function Dashboard({ user, logout }) {
         </div>
       </aside>
 
-      {menuOpen && (
-        <button
-          type="button"
-          className="mobile-scrim"
-          aria-label="Close navigation"
-          onClick={() => setMenuOpen(false)}
-        />
-      )}
+      <div className="mobile-scrim" aria-hidden="true" onClick={() => setMenuOpen(false)} />
 
+      <nav className="account-tabs" aria-label="Quick navigation" inert={menuOpen ? '' : undefined}>
+        {links.slice(0, 3).map(([key, label, Icon]) => (
+          <NavLink key={key} to={'/' + key}>
+            <Icon size={22} aria-hidden="true" />
+            {key === 'dashboard' ? 'Home' : label}
+          </NavLink>
+        ))}
+        <button type="button" ref={opener} aria-expanded={menuOpen}
+          aria-haspopup="dialog" aria-controls="account-menu"
+          className={links.slice(0, 3).some(([key]) => key === page) ? '' : 'active'}
+          onClick={() => setMenuOpen(true)}>
+          <Menu size={22} aria-hidden="true" />
+          More
+        </button>
+      </nav>
       <main inert={menuOpen ? '' : undefined} className="dashboard-main" id="overview">
         <header className="dash-header">
           <div className="dash-heading-row">
-            <button
-              type="button"
-              ref={opener}
-              aria-expanded={menuOpen}
-              aria-controls="account-menu"
-              className="menu-toggle"
-              onClick={() => setMenuOpen(true)}
-              aria-label="Open menu"
-            >
-              <Menu size={23} />
-            </button>
             <div>
               <span className="dash-small-label">MY DASHBOARD</span>
               <h1>{title}<span className="title-dot">.</span> {upcoming.includes(page) && <Soon/>}</h1>
