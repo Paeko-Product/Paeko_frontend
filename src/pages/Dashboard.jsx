@@ -5,7 +5,7 @@ import Trade from './Trade.jsx';
 import { Profile, Setup, Notifications } from './Account.jsx';
 import SignOut from '../components/SignOut.jsx';
 import Activity from './Activity.jsx';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
 
   ArrowLeftRight,
@@ -43,6 +43,26 @@ export default function Dashboard({ user, logout }) {
   const [transactionError, setTransactionError] = useState('');
   const [loading, setLoading] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
+  const opener = useRef(null);
+  const dismiss = useRef(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const desktop = window.matchMedia('(min-width: 801px)');
+    const trigger = opener.current;
+    function close() { setMenuOpen(false); }
+    function onKey(event) {
+      if (event.key === 'Escape') close();
+    }
+    dismiss.current?.focus();
+    desktop.addEventListener('change', close);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      desktop.removeEventListener('change', close);
+      document.removeEventListener('keydown', onKey);
+      trigger?.focus({ preventScroll: true });
+    };
+  }, [menuOpen]);
 
   const [confirm, setConfirm] = useState(false);
   const { pathname } = useLocation();
@@ -126,11 +146,12 @@ export default function Dashboard({ user, logout }) {
 
   return (
     <div className="dashboard">
-      <aside className={`sidebar ${menuOpen ? 'sidebar-visible' : ''}`}>
+      <aside id="account-menu" className={`sidebar ${menuOpen ? 'sidebar-visible' : ''}`}>
         <div className="sidebar-top">
           <Brand />
           <button
             type="button"
+            ref={dismiss}
             className="mobile-close"
             onClick={() => setMenuOpen(false)}
             aria-label="Close menu"
@@ -167,11 +188,14 @@ export default function Dashboard({ user, logout }) {
         />
       )}
 
-      <main className="dashboard-main" id="overview">
+      <main inert={menuOpen ? '' : undefined} className="dashboard-main" id="overview">
         <header className="dash-header">
           <div className="dash-heading-row">
             <button
               type="button"
+              ref={opener}
+              aria-expanded={menuOpen}
+              aria-controls="account-menu"
               className="menu-toggle"
               onClick={() => setMenuOpen(true)}
               aria-label="Open menu"

@@ -30,3 +30,7 @@ Removed the account details card, personal greeting and identifying header text.
 ## Live data only
 
 Removed all sample quotes, fictional payout details and simulated order tracking from the app. Unavailable features carry a Soon badge. Token logos for USDT, USDC, BTC and ETH are served locally from public/tokens. Wallet and activity availability follow the configured API paths. Synthetic authentication fixtures remain isolated to GitHub browser tests.
+
+## Scrollbar-free navigation
+
+Hide scrollbar tracks and thumbs throughout the frontend while preserving native scrolling. Compact the dashboard on shorter screens, refine wallet spacing, and provide larger mobile controls. The mobile menu supports Escape and restores keyboard focus. GitHub Actions covers page scrolling, short navigation panels and mobile dismissal.

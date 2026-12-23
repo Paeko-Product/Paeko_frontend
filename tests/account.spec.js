@@ -94,3 +94,29 @@ test('overview keeps identity details on the profile page', async ({ page }) => 
   await page.getByRole('link', { name: 'Open my profile' }).click();
   await expect(page.getByLabel('Sign-in email')).toHaveValue(user.email);
 });
+test('scrollbars stay hidden while the page and short sidebar scroll', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveCSS('scrollbar-width', 'none');
+  await expect(page.locator('#rates')).toBeAttached();
+  await page.keyboard.press('PageDown');
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+
+  const { width } = page.viewportSize();
+  await page.setViewportSize({ width, height: 390 });
+  await page.goto('/dashboard');
+  const menu = page.locator('#account-menu');
+  const trigger = page.getByRole('button', { name: 'Open menu' });
+  if (width <= 800) {
+    await expect(menu).toBeHidden();
+    await trigger.click();
+    await expect(page.getByRole('button', { name: 'Close menu' })).toBeFocused();
+  }
+  await expect(menu).toHaveCSS('scrollbar-width', 'none');
+  await menu.getByRole('button', { name: 'Sign out' }).scrollIntoViewIfNeeded();
+  await expect.poll(() => menu.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+  if (width <= 800) {
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
+    await expect(trigger).toBeFocused();
+  }
+});
