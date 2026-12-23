@@ -36,16 +36,17 @@ test('failed logout can be retried', async ({page}) => {
   await expect(page).toHaveURL(/\/signin$/);
 });
 
-test('calculator carries the amount into a preview', async ({page}) => {
+test('markets use real token logos without any sample quotes', async ({ page }) => {
   await page.goto('/');
-  await page.locator('#amount').fill('25');
-  await page.getByRole('button',{name:'Preview sale'}).click();
-  await page.getByText('Review example').click();
-  await expect(page.getByText('Sell 25 USDT')).toBeVisible();
-  await page.getByText('Preview tracking').click();
-  await expect(page.getByText(/No order was placed/)).toBeVisible();
+  for (const symbol of ['USDT','USDC','BTC','ETH']) {
+    const icon = page.getByAltText(symbol, { exact:true });
+    await expect.poll(()=>icon.evaluate(img=>img.naturalWidth)).toBeGreaterThan(0);
+  }
+  await expect(page.locator('#calculator, #rates').getByText(/demo|example|illustrative|₦/i)).toHaveCount(0);
+  await page.goto('/trade');
+  await expect(page.locator('.pk-assets .pk-soon')).toHaveCount(4);
+  await expect(page.getByText(/Review example|Example Bank|Preview tracking/)).toHaveCount(0);
 });
-
 test('account pages fit the viewport', async ({page}) => {
   for (const path of ['dashboard','profile','trade','transactions','verification','banks','notifications','support','terms','privacy']) {
     await page.goto('/'+path);
@@ -60,7 +61,7 @@ test('expired session requires sign in', async ({page}) => {
   await expect(page).toHaveURL(/\/signin$/);
 });
 
-test('OTP sign-in restores a planned purchase', async ({ page }) => {
+test('OTP sign-in restores the requested protected page', async ({ page }) => {
   let verified = false;
   await page.route('**/api/auth/me', route => verified
     ? route.fulfill({ json: { data: { user } } })
@@ -74,13 +75,13 @@ test('OTP sign-in restores a planned purchase', async ({ page }) => {
     verified = true;
     return route.fulfill({ json: { data: { user } } });
   });
-  await page.goto('/trade?side=buy&asset=USDT&amount=15');
+  await page.goto('/trade');
   await page.getByLabel('Email address').fill(user.email);
   await page.getByRole('button', { name: 'Continue with email' }).click();
   await page.getByLabel('Digit 1').fill('123456');
   await page.getByRole('button', { name: 'Verify & continue' }).click();
-  await page.getByText('Review example').click();
-  await expect(page.getByText('Buy 15 USDT')).toBeVisible();
+  await expect(page).toHaveURL(/\/trade$/);
+  await expect(page.getByText('Markets', { exact:false })).toBeVisible();
 });
 
 test('overview keeps identity details on the profile page', async ({ page }) => {

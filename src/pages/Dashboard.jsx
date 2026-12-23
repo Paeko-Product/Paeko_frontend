@@ -1,3 +1,4 @@
+import Soon from '../components/Soon.jsx';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Bell, Landmark, Repeat2 } from 'lucide-react';
 import Trade from './Trade.jsx';
@@ -61,6 +62,8 @@ export default function Dashboard({ user, logout }) {
     ['transactions','Transactions',ArrowLeftRight], ['banks','Bank accounts',Landmark],
     ['notifications','Notifications',Bell], ['profile','My profile',UserRound],
   ];
+  const upcoming = ['trade', 'banks', 'notifications', 'verification'];
+  if (!walletApi.hasTransactions) upcoming.push('transactions');
   const title = links.find(([key])=>key === page)?.[1] || 'Identity verification';
 
   const currency = wallet?.currency || 'NGN';
@@ -138,7 +141,7 @@ export default function Dashboard({ user, logout }) {
 
         <p className="sidebar-caption">YOUR SPACE</p>
         <nav className="side-nav" aria-label="Dashboard navigation">
-          {links.map(([key,label,Icon])=><NavLink key={key} to={'/'+key} className="nav-item" onClick={()=>setMenuOpen(false)}><Icon size={19}/>{label}</NavLink>)}
+          {links.map(([key,label,Icon])=><NavLink key={key} to={'/'+key} className="nav-item" onClick={()=>setMenuOpen(false)}><Icon size={19}/>{label}{upcoming.includes(key) && <Soon/>}</NavLink>)}
         </nav>
 
         <div className="sidebar-bottom">
@@ -177,7 +180,7 @@ export default function Dashboard({ user, logout }) {
             </button>
             <div>
               <span className="dash-small-label">MY DASHBOARD</span>
-              <h1>{title}<span className="title-dot">.</span></h1>
+              <h1>{title}<span className="title-dot">.</span> {upcoming.includes(page) && <Soon/>}</h1>
             </div>
           </div>
           <Link to="/profile" className="avatar" aria-label="Open my profile">
@@ -197,9 +200,9 @@ export default function Dashboard({ user, logout }) {
             <section className="wallet-card" aria-label="Wallet overview">
               <div className="wallet-card-top">
                 <div className="wallet-card-label"><Wallet size={19} /> My wallet</div>
-                <span className="wallet-status">
-                  <span /> {walletError ? 'Unavailable' : wallet ? 'Account overview' : 'Coming soon'}
-                </span>
+                {!walletApi.hasSummary ? <Soon/> : <span className="wallet-status">
+                  <span /> {walletError ? 'Unavailable' : loading ? 'Loading' : 'Account overview'}
+                </span>}
               </div>
               <div className="balance-label">Available balance</div>
               <div className="balance-value">{hidden ? '••••' : loading ? 'Loading…' : money(balance, currency)}</div>
@@ -220,8 +223,8 @@ export default function Dashboard({ user, logout }) {
           )}
 
           <div className="pk-actions">
-            <Link className="pk-button" to="/trade">Explore exchange</Link>
-            <Link className="pk-soft" to="/verification">Verification</Link>
+            <Link className="pk-button" to="/trade">Exchange <Soon/></Link>
+            <Link className="pk-soft" to="/verification">Verification <Soon/></Link>
           </div>
           </>}
           {['dashboard','transactions'].includes(page) &&

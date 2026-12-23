@@ -1,3 +1,5 @@
+import Soon from '../components/Soon.jsx';
+import { walletApi } from '../lib/api.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeftRight, RefreshCw } from 'lucide-react';
@@ -13,6 +15,12 @@ export default function Activity({ transactions, transactionError, loading, load
   const [query,setQuery] = useState('');
   const [filter,setFilter] = useState('All');
   const [limit,setLimit] = useState(10);
+  if (!walletApi.hasTransactions) {
+    return <section className="pk-panel pk-history">
+      <h2>{compact ? 'Recent activity' : 'Transaction history'} <Soon/></h2>
+      <p>Your payments will appear here when transaction history is available.</p>
+    </section>;
+  }
   const rows = transactions.filter(tx =>
     (filter === 'All' || direction(tx) === filter) &&
     [tx.description,tx.reference,tx.status,tx.id].join(' ').toLowerCase().includes(query.trim().toLowerCase()));

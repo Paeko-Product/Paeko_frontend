@@ -1,3 +1,4 @@
+import Soon from '../components/Soon.jsx';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Bell, Landmark, ShieldCheck, UserRound } from 'lucide-react';
 
@@ -7,9 +8,9 @@ export function Profile({ user, signOut, hidden, toggle }) {
       <UserRound/><h2>Personal details</h2>
       <label>Sign-in email<input readOnly value={user.email}/></label>
       {user.createdAt && <p>Member since {new Date(user.createdAt).toLocaleDateString('en-GB',{dateStyle:'long'})}</p>}
-      <Link className="pk-row" to="/verification"><ShieldCheck/>Identity verification <ArrowRight/></Link>
-      <Link className="pk-row" to="/banks"><Landmark/>Bank accounts <ArrowRight/></Link>
-      <Link className="pk-row" to="/notifications"><Bell/>Notifications <ArrowRight/></Link>
+      <Link className="pk-row" to="/verification"><ShieldCheck/>Identity verification <Soon/> <ArrowRight/></Link>
+      <Link className="pk-row" to="/banks"><Landmark/>Bank accounts <Soon/> <ArrowRight/></Link>
+      <Link className="pk-row" to="/notifications"><Bell/>Notifications <Soon/> <ArrowRight/></Link>
     </section>
     <section className="pk-panel">
       <h2>Settings</h2>
@@ -24,7 +25,7 @@ export function Profile({ user, signOut, hidden, toggle }) {
 export function Setup({ bank }) {
   return <div className="pk-grid">
     <section className="pk-panel">
-      <span className="pk-pill">Preview only</span>
+      <Soon/>
       <h2>{bank ? 'Add a payout account' : 'Verify your identity'}</h2>
       <p>{bank ? 'Use an account in your own name to receive naira.' : 'Your email sign-in is set up. Identity checks are a separate step.'}</p>
       <fieldset disabled>
@@ -49,8 +50,8 @@ export function Setup({ bank }) {
 }
 
 export function Notifications() {
-  return <section className="pk-panel"><Bell/><h2>Notification centre</h2>
+  return <section className="pk-panel"><Bell/><h2>Notification centre <Soon/></h2>
     <p>Deposit confirmations, payout updates and account alerts will appear here once notifications are available.</p>
-    <Link className="pk-soft" to="/transactions">View activity</Link>
+    <Link className="pk-soft" to="/transactions">View activity <Soon/></Link>
   </section>;
 }
