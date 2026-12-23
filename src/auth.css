@@ -1039,11 +1039,12 @@
   left: 0;
   transform: translateX(-101%);
   visibility: hidden;
-  transition: transform .2s ease-out, visibility .2s;
+  transition: transform .2s ease-out, visibility 0s .2s;
   box-shadow: 12px 0 40px #12213a17;
 }
 
 .dashboard .sidebar-visible {
+  transition-delay: 0s;
   visibility: visible;
   transform: translateX(0);
 }

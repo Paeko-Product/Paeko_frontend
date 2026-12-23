@@ -54,10 +54,13 @@ export default function Dashboard({ user, logout }) {
     function onKey(event) {
       if (event.key === 'Escape') close();
     }
-    dismiss.current?.focus();
+    const frame = requestAnimationFrame(() => {
+      dismiss.current?.focus({ preventScroll: true });
+    });
     desktop.addEventListener('change', close);
     document.addEventListener('keydown', onKey);
     return () => {
+      cancelAnimationFrame(frame);
       desktop.removeEventListener('change', close);
       document.removeEventListener('keydown', onKey);
       trigger?.focus({ preventScroll: true });
