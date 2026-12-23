@@ -14,13 +14,12 @@ export class ApiError extends Error {
 export async function apiRequest(path, { method = 'GET', body, signal } = {}) {
   let response;
   try {
-    response = await fetch(`${API_BASE}${path}`, {
-      method,
-      credentials: 'include',
-      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
-      body: body === undefined ? undefined : JSON.stringify(body),
-      signal,
-    });
+    const options = { method, credentials: 'include', signal };
+    if (body !== undefined && method !== 'GET' && method !== 'HEAD') {
+      options.headers = { 'Content-Type': 'application/json' };
+      options.body = JSON.stringify(body);
+    }
+    response = await fetch(API_BASE + path, options);
   } catch (error) {
     if (error.name === 'AbortError') throw error;
     throw new ApiError('Unable to reach Paeko. Check your connection and try again.', 0);

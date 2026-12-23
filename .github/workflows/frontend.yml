@@ -20,7 +20,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Lint
-        run: npx --yes oxlint@1.30.0 src tests
+        run: npx --yes oxlint@1.30.0 --deny-warnings src tests
       - name: Production build
         run: npm run build
       - name: Install browser test tools

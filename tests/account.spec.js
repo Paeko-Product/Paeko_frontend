@@ -59,3 +59,26 @@ test('expired session requires sign in', async ({page}) => {
   await page.goto('/profile');
   await expect(page).toHaveURL(/\/signin$/);
 });
+
+test('OTP sign-in restores a planned purchase', async ({ page }) => {
+  let verified = false;
+  await page.route('**/api/auth/me', route => verified
+    ? route.fulfill({ json: { data: { user } } })
+    : route.fulfill({ status: 401, json: { message: 'Sign in' } }));
+  await page.route('**/api/auth/request-otp', route => {
+    expect(route.request().postDataJSON()).toEqual({ email: user.email });
+    return route.fulfill({ json: { data: { email: user.email } } });
+  });
+  await page.route('**/api/auth/verify-otp', route => {
+    expect(route.request().postDataJSON()).toEqual({ email: user.email, code: '123456' });
+    verified = true;
+    return route.fulfill({ json: { data: { user } } });
+  });
+  await page.goto('/trade?side=buy&asset=USDT&amount=15');
+  await page.getByLabel('Email address').fill(user.email);
+  await page.getByRole('button', { name: 'Continue with email' }).click();
+  await page.getByLabel('Digit 1').fill('123456');
+  await page.getByRole('button', { name: 'Verify & continue' }).click();
+  await page.getByText('Review example').click();
+  await expect(page.getByText('Buy 15 USDT')).toBeVisible();
+});

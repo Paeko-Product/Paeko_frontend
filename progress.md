@@ -20,3 +20,5 @@ Keep Paeko surfaces borderless. Use spacing, tonal backgrounds and soft elevatio
 ## Verification
 
 GitHub Actions runs lint, a production build and Playwright desktop and mobile checks with mocked API responses. See the PR checks for results. No local builds, test runs, lint or preview servers. No backend changes or health endpoint integration.The first Actions run passed lint and build. Browser installation required pinning Ubuntu 24.04 for Playwright compatibility.
+
+[PR #1](https://github.com/Paeko-Product/Paeko_frontend/pull/1) is open. [GitHub Actions](https://github.com/Rexzy2005/Paeko_frontend/actions/runs/51276389963) passed the build and the first 10 browser checks. Follow-up changes address two lint warnings and add OTP purchase return coverage on both viewports. Vercel preview requires deployment authorization.
