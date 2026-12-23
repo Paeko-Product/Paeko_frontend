@@ -19,4 +19,4 @@ Keep Paeko surfaces borderless. Use spacing, tonal backgrounds and soft elevatio
 
 ## Verification
 
-GitHub Actions runs lint, a production build and Playwright desktop and mobile checks with mocked API responses. See the PR checks for results. No local builds, test runs, lint or preview servers. No backend changes or health endpoint integration.
+GitHub Actions runs lint, a production build and Playwright desktop and mobile checks with mocked API responses. See the PR checks for results. No local builds, test runs, lint or preview servers. No backend changes or health endpoint integration.The first Actions run passed lint and build. Browser installation required pinning Ubuntu 24.04 for Playwright compatibility.
