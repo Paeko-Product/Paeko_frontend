@@ -41,7 +41,7 @@
 
 .auth-shell .orbit {
   position: absolute;
-  border: 1px solid #c6d6f9;
+  border: 0;
   border-radius: 50%;
 }
 
@@ -166,7 +166,7 @@
 }
 
 .auth-shell .auth-trust {
-  border-top: 1px solid #dbe4f2;
+  border: 0;
   padding-top: 22px;
   color: #647694;
   font-size: 12px;
@@ -245,7 +245,7 @@
 
 .auth-shell .input-wrap {
   height: 58px;
-  border: 1px solid #dce3ef;
+  border: 0;
   border-radius: 12px;
   display: flex;
   gap: 12px;
@@ -307,7 +307,7 @@
 }
 
 .auth-shell .auth-bottom-note {
-  border-top: 1px solid #e6eaf0;
+  border: 0;
   margin-top: 43px;
   padding-top: 27px;
   color: #2f466a;
@@ -360,7 +360,7 @@
   text-align: center;
   font-size: 27px;
   font-weight: 800;
-  border: 1px solid #dce3ef;
+  border: 0;
   border-radius: 11px;
   outline: none;
   color: #1c3767;
@@ -452,7 +452,7 @@
   width: 254px;
   flex-shrink: 0;
   background: #fff;
-  border-right: 1px solid #e8edf5;
+  border: 0;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -546,7 +546,7 @@
 .dashboard .dash-header {
   height: 105px;
   background: #fff;
-  border-bottom: 1px solid #e9edf5;
+  border: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -704,7 +704,7 @@
   display: flex;
   align-items: center;
   gap: 15px;
-  border-top: 1px solid #ffffff32;
+  border: 0;
   margin-top: 23px;
   padding-top: 18px;
   position: relative;
@@ -719,7 +719,7 @@
 .dashboard .wallet-bg-circle {
   position: absolute;
   border-radius: 50%;
-  border: 1px solid #ffffff23;
+  border: 0;
 }
 
 .dashboard .circle-a {
@@ -737,7 +737,7 @@
 }
 
 .dashboard .account-card {
-  border: 1px solid #e5eaf3;
+  border: 0;
   background: white;
   border-radius: 18px;
   padding: 26px 25px;
@@ -842,7 +842,7 @@
 }
 
 .dashboard .outline-btn {
-  border: 1px solid #e4e9f3;
+  border: 0;
   background: white;
   padding: 11px 16px;
   border-radius: 9px;
@@ -859,7 +859,7 @@
 }
 
 .dashboard .activity-panel {
-  border: 1px solid #e5eaf3;
+  border: 0;
   background: #fff;
   border-radius: 16px;
   overflow: hidden;
@@ -868,14 +868,14 @@
 .dashboard .activity-tabs {
   display: flex;
   gap: 25px;
-  border-bottom: 1px solid #eef0f5;
+  border: 0;
   padding: 0 25px;
 }
 
 .dashboard .activity-tab {
   height: 55px;
   border: 0;
-  border-bottom: 2px solid transparent;
+  border: 0;
   background: none;
   color: #9aa4b7;
   font-size: 12px;
@@ -930,7 +930,7 @@
   display: flex;
   align-items: center;
   gap: 13px;
-  border-bottom: 1px solid #eef0f5;
+  border: 0;
 }
 
 .dashboard .transaction-row:last-child {

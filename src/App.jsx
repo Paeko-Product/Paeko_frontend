@@ -1,6 +1,7 @@
+import Info from './pages/Info.jsx';
 
 import { useEffect, useState } from 'react';
-import { Navigate, Route, Routes, useNavigate } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 
 import HomePage from './pages/HomePage.jsx';
 import SignIn from './pages/SignIn.jsx';
@@ -14,6 +15,15 @@ export default function App() {
   const [checking, setChecking] = useState(true);
   const navigate = useNavigate();
 
+  const [failed,setFailed] = useState(false);
+  const [attempt,setAttempt] = useState(0);
+  const { pathname, search } = useLocation();
+  useEffect(()=>{ window.scrollTo(0,0); },[pathname]);
+  useEffect(()=>{
+    function expire() { setUser(null); }
+    window.addEventListener('paeko:expired',expire);
+    return ()=>window.removeEventListener('paeko:expired',expire);
+  },[]);
   async function refreshUser() {
     const data = await authApi.me();
     const resolved = data?.user ?? data;
@@ -35,8 +45,8 @@ export default function App() {
           setUser(data?.user ?? null);
         }
       })
-      .catch(() => {
-        if (active) setUser(null);
+       .catch((error) => {
+        if (active) { setUser(null); setFailed(error.status !== 401 && error.status !== 403); }
       })
       .finally(() => {
         if (active) setChecking(false);
@@ -45,10 +55,15 @@ export default function App() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [attempt]);
 
   async function logout() {
-    await authApi.logout();
+    try {
+      await authApi.logout();
+    } catch (err) {
+      if (err.status !== 401) throw err;
+    }
+    sessionStorage.removeItem('paeko_pending_email');
     setUser(null);
     navigate('/signin', { replace: true });
   }
@@ -75,23 +90,19 @@ export default function App() {
         }
       />
 
-      {/* Protected wallet dashboard */}
-      <Route
-        path="/dashboard"
-        element={
-          checking ? (
-            <div className="app-loading">
-              Loading Paeko...
-            </div>
-          ) : user ? (
-            <Dashboard user={user} logout={logout} />
-          ) : (
-            <Navigate to="/signin" replace />
-          )
-        }
-      />
-      {/* Unknown routes */}
-      <Route path="*" element={<Navigate to="/" replace />} />
+      {['dashboard','trade','profile','verification','banks','transactions','notifications'].map(page =>
+        <Route key={page} path={'/'+page} element={
+          checking ? <div className="app-loading">Loading Paeko…</div> :
+          user ? <Dashboard key={user.id} user={user} logout={logout}/> :
+          failed ? <main className="pk-info"><section className="pk-panel">
+            <h2>Couldn’t check your session</h2>
+            <button className="pk-button" onClick={()=>{setChecking(true);setFailed(false);setAttempt(n=>n+1);}}>Retry</button>
+          </section></main> :
+          <Navigate to="/signin" state={{ destination: pathname + search }} replace />
+        }/>
+      )}
+      {['support','terms','privacy'].map(page=><Route key={page} path={'/'+page} element={<Info page={page}/>}/>)}
+      <Route path="*" element={<Info page="missing"/>}/>
     </Routes>
   );
 }

@@ -1,0 +1,100 @@
+.pk-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+  gap:22px;
+  align-items:start;
+}
+.pk-panel {
+  min-width:0;
+  display:grid;
+  gap:20px;
+  padding:clamp(20px,3vw,34px);
+  background:white;
+  border: 0;
+  border-radius:22px;
+  box-shadow:0 8px 28px #172f6008;
+  color:#14213c;
+  overflow-wrap:anywhere;
+}
+.pk-panel :is(h1,h2,h3,p) { margin:0; }
+.pk-panel h2 { font:700 24px/1.22 Outfit,"DM Sans",sans-serif; letter-spacing:-.6px; }
+.pk-panel p,.pk-panel small { line-height:1.65; color:#566581; }
+.pk-panel > svg,.pk-row svg { color:#275ad6; flex:none; }
+.pk-panel label,.pk-panel fieldset { display:grid; gap:9px; font-weight:600; font-size:14px; }
+.pk-panel fieldset { padding:0; border:none; margin:0; min-width:0; gap:18px; }
+.pk-panel :is(input:not([type=checkbox]),select) {
+  min-width:0;
+  width:100%;
+  padding:14px;
+  border: 0;
+  border-radius:12px;
+  background:#fafcff;
+  color:inherit;
+  font:inherit;
+}
+.pk-panel input[type=checkbox] { width:22px; height:22px; accent-color:#2456dc; }
+.pk-panel .pk-row,.pk-actions {
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+}
+.pk-panel .pk-row { justify-content:space-between; border: 0; padding-top:18px; }
+.pk-panel .pk-row:first-child { border:0; padding:0; }
+.pk-panel a.pk-row svg:last-child { margin-left:auto; width:17px; }
+.pk-actions > :is(input,select) { flex:1 1 160px; }
+.pk-button,.pk-soft {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:13px 19px;
+  border:0;
+  border-radius:12px;
+  font-weight:700;
+  font-size:15px;
+  cursor:pointer;
+  text-decoration:none;
+}
+.pk-button,.dashboard .pk-button { color:white; background:#2456da; }
+.pk-button:not(:disabled):hover { background:#173fa9; }
+.pk-soft,.dashboard .pk-soft,.pk-pill { color:#204ec4; background:#eff4ff; }
+.pk-soft:hover { background:#dfebff; }
+.pk-pill { border-radius:24px; padding:7px 13px; font-size:13px; font-weight:700; justify-self:start; }
+.pk-highlight { padding:20px; background:#142d71; border-radius:16px; color:white; }
+.pk-highlight h2 { margin-top:6px; color:white; font-size:28px; }
+.pk-history,.dashboard-grid + .pk-actions { margin-top:24px; }
+.pk-empty { text-align:center; padding:32px 0; }
+.pk-empty svg { color:#2456da; margin-bottom:14px; }
+.pk-history summary { cursor:pointer; padding:14px 0; }
+.pk-dialog:not([open]) { display:none; }
+.pk-dialog { width:min(420px,92vw); margin:auto; }
+.pk-dialog::backdrop { background:#10204188; backdrop-filter:blur(4px); }
+.pk-info { min-height:100vh; background:#f4f7fc; display:grid; place-items:center; padding:20px; }
+.pk-info .pk-panel { width:min(100%,540px); }
+.pk-info img { width:120px; }
+.dashboard .sidebar { overflow-y:auto; }
+.dashboard .top-profile-info { max-width:190px; overflow:hidden; }
+.dashboard .top-profile-info :is(strong,small) { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+@media(max-width:1050px) { .pk-grid { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:560px) {
+  .dashboard .dash-heading-row h1 { font-size:22px; }
+  .pk-actions { font-size:13px; gap:8px; }
+  .pk-panel h2 { font-size:21px; }
+}
+
+/* Borderless surfaces throughout Paeko. Keep keyboard focus independent. */
+#root :where(button,input,select,textarea,fieldset,dialog) { border:0; }
+#root :focus-visible { outline:3px solid #ed843c; outline-offset:3px; }
+#root .input-wrap:focus-within { box-shadow:0 0 0 3px #2456da40; }
+#root .input-wrap input:focus-visible { outline:none; }
+#root :is(.input-wrap,.otp-input,.calculator-card input,.calculator-card select,.pk-panel input:not([type=checkbox]),.pk-panel select) { background:#f0f4fb; }
+#root .input-wrap input { background:transparent; }
+#root :is(.account-card,.calculator-card,.table-container,.pk-panel) { box-shadow:0 10px 36px #162c590d; }
+#root .site-header { box-shadow:0 4px 22px #172f6008; }
+#root tbody tr:nth-child(even) { background:#f7f9fe; }
+.pk-panel a.pk-row { padding:14px; border-radius:14px; background:#f6f8fd; }
+.pk-panel a.pk-row:hover { background:#edf3ff; }
+.pk-panel a.pk-row svg:first-child { color:#2456da; }
+.dashboard .greeting h2 { overflow-wrap:anywhere; }
+.pk-info .paeko-brand-logo { height:auto; }
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+}

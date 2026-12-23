@@ -8,7 +8,7 @@ const links = [
   ["How it works", "#how-it-works"],
   ["About", "#about"],
   ["FAQ", "#faq"],
-  ["Contact", "#contact"],
+  ["Help", "/support"],
 ];
 
 export default function Navbar() {
