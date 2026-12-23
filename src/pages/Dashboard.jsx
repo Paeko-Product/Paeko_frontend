@@ -8,14 +8,12 @@ import { useCallback, useEffect, useState } from 'react';
 import {
 
   ArrowLeftRight,
-  ChevronDown,
 
   HelpCircle,
   Home as HomeIcon,
   LogOut,
   Menu,
   RefreshCw,
-  ShieldCheck,
   UserRound,
   Wallet,
   X,
@@ -65,8 +63,6 @@ export default function Dashboard({ user, logout }) {
   ];
   const title = links.find(([key])=>key === page)?.[1] || 'Identity verification';
 
-  const email = user?.email || 'Paeko member';
-  const displayName = user?.name || user?.fullName || email.split('@')[0];
   const currency = wallet?.currency || 'NGN';
   const balance = wallet?.balance ?? wallet?.availableBalance;
 
@@ -184,13 +180,8 @@ export default function Dashboard({ user, logout }) {
               <h1>{title}<span className="title-dot">.</span></h1>
             </div>
           </div>
-          <Link to="/profile" className="top-profile">
-            <span className="avatar">{String(displayName).charAt(0).toUpperCase()}</span>
-            <div className="top-profile-info">
-              <strong>{displayName}</strong>
-              <small>{email}</small>
-            </div>
-            <ChevronDown size={17} />
+          <Link to="/profile" className="avatar" aria-label="Open my profile">
+            <UserRound size={20} aria-hidden="true" />
           </Link>
         </header>
 
@@ -202,11 +193,6 @@ export default function Dashboard({ user, logout }) {
           {page === 'banks' && <Setup bank/>}
           {page === 'verification' && <Setup/>}
           {page === 'dashboard' && <>
-          <div className="greeting">
-            <h2>Hello, {displayName.split(' ')[0]} <span>👋</span></h2>
-            <p>Here's what's happening with your Paeko account.</p>
-          </div>
-
           <div className="dashboard-grid">
             <section className="wallet-card" aria-label="Wallet overview">
               <div className="wallet-card-top">
@@ -222,20 +208,6 @@ export default function Dashboard({ user, logout }) {
               <div className="wallet-bg-circle circle-b" />
             </section>
 
-            <section className="account-card" id="profile">
-              <div className="section-title account-section-title">
-                <h3>Account details</h3>
-                <UserRound size={19} />
-              </div>
-              <div className="account-details">
-                <div><small>Profile</small><strong><Link to="/profile">View settings →</Link></strong></div>
-                <div><small>Email address</small><strong className="break-email">{email}</strong></div>
-                <div>
-                  <small>Account access</small>
-                  <strong className="verified"><ShieldCheck size={15} /> Email OTP sign-in</strong>
-                </div>
-              </div>
-            </section>
           </div>
 
           {walletError && (

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const user = { id: 'test', email: 'member@example.com' };
+const user = { id: 'private-account-984', email: 'private-user-713@example.com' };
 test.beforeEach(async ({ page }) => {
   await page.route('**/api/**', route => {
     const path = new URL(route.request().url()).pathname;
@@ -81,4 +81,15 @@ test('OTP sign-in restores a planned purchase', async ({ page }) => {
   await page.getByRole('button', { name: 'Verify & continue' }).click();
   await page.getByText('Review example').click();
   await expect(page.getByText('Buy 15 USDT')).toBeVisible();
+});
+
+test('overview keeps identity details on the profile page', async ({ page }) => {
+  await page.goto('/dashboard');
+  await expect(page.getByText('Available balance')).toBeVisible();
+  await expect(page.getByText('Recent activity')).toBeVisible();
+  for (const detail of [user.id, user.email, user.email.split('@')[0], 'Account details', 'Email OTP sign-in']) {
+    await expect(page.getByText(detail, { exact: false })).toHaveCount(0);
+  }
+  await page.getByRole('link', { name: 'Open my profile' }).click();
+  await expect(page.getByLabel('Sign-in email')).toHaveValue(user.email);
 });
