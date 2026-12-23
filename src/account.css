@@ -70,7 +70,107 @@
 .pk-info { min-height:100vh; background:#f4f7fc; display:grid; place-items:center; padding:20px; }
 .pk-info .pk-panel { width:min(100%,540px); }
 .pk-info img { width:120px; }
-.dashboard .sidebar { overflow-y:auto; }
+.dashboard .sidebar {
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-gutter:auto;
+}
+.dashboard .sidebar-bottom { padding-top:18px; }
+.dashboard .nav-item { padding-inline:12px; transition:background-color .16s, color .16s; }
+.dashboard .wallet-card {
+  background:radial-gradient(ellipse at 95% 5%, #4988ff77, transparent 55%), linear-gradient(115deg,#215be9,#153fae);
+}
+.dashboard .wallet-bg-circle { pointer-events:none; background:#ffffff0c; }
+.dashboard .balance-value { font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.dashboard .avatar { flex-shrink:0; }
+.dashboard .avatar:hover { background:#dce8ff; }
+.dashboard .pk-actions > a { min-height:48px; }
+@media (max-height:740px) {
+  .dashboard .sidebar-top { padding-bottom:18px; }
+  .dashboard .side-nav { gap:3px; }
+  .dashboard .nav-item { height:44px; }
+  .dashboard .sidebar-help { margin-bottom:6px; padding:12px; }
+}
+@media (max-width:800px) {
+  body:has(.sidebar-visible) { overflow:hidden; }
+  .dashboard .sidebar-visible + .mobile-scrim {
+    visibility:visible;
+    opacity:1;
+    transition-delay:0s;
+  }
+  .dashboard {
+    --tabs-height:68px;
+    --safe-bottom:env(safe-area-inset-bottom,0px);
+  }
+  .dashboard .dashboard-main {
+    padding-bottom:calc(var(--tabs-height) + var(--safe-bottom));
+  }
+  .dashboard .account-tabs {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    position:fixed;
+    inset:auto 0 0;
+    z-index:15;
+    padding:0 max(4px,env(safe-area-inset-right)) var(--safe-bottom) max(4px,env(safe-area-inset-left));
+    background:#fff;
+    box-shadow:0 -5px 26px #122c5a0d;
+  }
+  .account-tabs :is(a,button) {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    padding:0;
+    height:var(--tabs-height);
+    background:transparent;
+    color:#586883;
+    font:600 clamp(10px,2.8vw,12px)/1.2 "DM Sans",sans-serif;
+    text-decoration:none;
+    -webkit-tap-highlight-color:transparent;
+    transition:color .18s;
+  }
+  .account-tabs .active { color:#2058d9; font-weight:800; }
+  .account-tabs svg {
+    box-sizing:content-box;
+    padding:4px 13px;
+    border-radius:18px;
+    transition:background-color .2s, transform .18s;
+  }
+  .account-tabs .active svg { background:#edf3ff; stroke-width:2.3; }
+  .account-tabs :active svg { transform:scale(.9); }
+  .dashboard .dash-small-label { display:none; }
+  .dashboard .dash-header h1 { margin:0; }
+  .dashboard .dash-header .avatar { width:44px; height:44px; }
+  html:has(.account-tabs) { scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom)); }
+  .dashboard .sidebar { width:min(300px,88vw); }
+  .dashboard .dash-header { height:76px; padding:0 16px; }
+  .dashboard .dash-heading-row { gap:8px; }
+  .dashboard .mobile-close,.menu-btn {
+    width:44px;
+    height:44px;
+    align-items:center;
+    justify-content:center;
+    border-radius:14px;
+    background:#f2f6fc;
+  }
+  .dashboard .sidebar-top { padding-inline:8px; }
+  .dashboard-content { padding:20px 16px max(20px,env(safe-area-inset-bottom)); }
+  .dashboard .wallet-card { min-height:210px; padding:22px; }
+  .dashboard .balance-label { margin-top:30px; }
+  .dashboard .balance-foot { margin-top:16px; padding-top:8px; }
+  .dashboard-grid + .pk-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:16px; }
+  .dashboard-grid + .pk-actions a { padding:12px 6px; gap:5px; font-size:13px; }
+  .dashboard-grid + .pk-actions .pk-soon { padding:3px 6px; }
+  .pk-history { margin-top:16px; }
+}
+@media (max-width:365px) {
+  .dashboard-grid + .pk-actions { grid-template-columns:1fr; }
+  .dashboard .dash-small-label { display:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .dashboard .sidebar,.dashboard .mobile-scrim,.dashboard .nav-item,.account-tabs :is(a,button,svg) { transition:none; }
+}
 .dashboard .top-profile-info { max-width:190px; overflow:hidden; }
 .dashboard .top-profile-info :is(strong,small) { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 @media(max-width:1050px) { .pk-grid { grid-template-columns:minmax(0,1fr); } }
