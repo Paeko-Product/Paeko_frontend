@@ -633,11 +633,7 @@
   margin: 0 0 30px;
 }
 
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: minmax(0,1.35fr) minmax(300px,1fr);
-  gap: 23px;
-}
+
 
 .dashboard .wallet-card {
   position: relative;
@@ -992,9 +988,7 @@
 }
 
 @media (max-width:1090px) {
-.dashboard-grid {
-  grid-template-columns: 1fr;
-}
+
 
 .dashboard .wallet-card {
   min-height: 255px;
@@ -1114,9 +1108,7 @@
   line-height: 1.5;
 }
 
-.dashboard-grid {
-  gap: 14px;
-}
+
 
 .dashboard .wallet-card {
   padding: 25px 24px;
