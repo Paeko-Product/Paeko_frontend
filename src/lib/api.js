@@ -70,6 +70,8 @@ const SUMMARY_PATH = import.meta.env.VITE_WALLET_SUMMARY_PATH;
 const TRANSACTIONS_PATH = import.meta.env.VITE_WALLET_TRANSACTIONS_PATH;
 
 export const walletApi = {
+  hasSummary: Boolean(SUMMARY_PATH),
+  hasTransactions: Boolean(TRANSACTIONS_PATH),
   summary(signal) {
     if (!SUMMARY_PATH) return Promise.resolve(null);
     return apiRequest(SUMMARY_PATH, { signal });

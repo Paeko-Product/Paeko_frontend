@@ -53,7 +53,7 @@ export default function Navbar() {
             Log in
           </a>
 
-          <a className="btn btn-blue btn-sm" href="#calculator">
+          <a className="btn btn-blue btn-sm" href="/signin">
             Get started <ArrowRight size={16} />
           </a>
         </div>

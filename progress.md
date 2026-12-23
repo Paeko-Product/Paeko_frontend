@@ -26,3 +26,7 @@ GitHub Actions runs lint, a production build and Playwright desktop and mobile c
 ## Wallet overview
 
 Removed the account details card, personal greeting and identifying header text. The wallet fills the overview row. The profile icon opens the dedicated profile page. Desktop and mobile CI cover identity visibility and profile navigation.
+
+## Live data only
+
+Removed all sample quotes, fictional payout details and simulated order tracking from the app. Unavailable features carry a Soon badge. Token logos for USDT, USDC, BTC and ETH are served locally from public/tokens. Wallet and activity availability follow the configured API paths. Synthetic authentication fixtures remain isolated to GitHub browser tests.
