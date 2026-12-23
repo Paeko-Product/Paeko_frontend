@@ -14,18 +14,19 @@ export class ApiError extends Error {
 export async function apiRequest(path, { method = 'GET', body, signal } = {}) {
   let response;
   try {
-    response = await fetch(`${API_BASE}${path}`, {
-      method,
-      credentials: 'include',
-      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
-      body: body === undefined ? undefined : JSON.stringify(body),
-      signal,
-    });
+    const options = { method, credentials: 'include', signal };
+    if (body !== undefined && method !== 'GET' && method !== 'HEAD') {
+      options.headers = { 'Content-Type': 'application/json' };
+      options.body = JSON.stringify(body);
+    }
+    response = await fetch(API_BASE + path, options);
   } catch (error) {
     if (error.name === 'AbortError') throw error;
     throw new ApiError('Unable to reach Paeko. Check your connection and try again.', 0);
   }
 
+  if (response.status === 401) window.dispatchEvent(new Event('paeko:expired'));
+  if (response.status === 429) throw new ApiError('Too many attempts. Please wait before trying again.', 429);
   const text = await response.text();
   let payload = {};
 
@@ -65,14 +66,16 @@ export const authApi = {
 
 // These routes are not implemented in the uploaded backend; the dashboard
 // displays unavailable/empty states until a real wallet service exists.
-const SUMMARY_PATH = import.meta.env.VITE_WALLET_SUMMARY_PATH || '/api/wallet/summary';
-const TRANSACTIONS_PATH = import.meta.env.VITE_WALLET_TRANSACTIONS_PATH || '/api/transactions';
+const SUMMARY_PATH = import.meta.env.VITE_WALLET_SUMMARY_PATH;
+const TRANSACTIONS_PATH = import.meta.env.VITE_WALLET_TRANSACTIONS_PATH;
 
 export const walletApi = {
   summary(signal) {
+    if (!SUMMARY_PATH) return Promise.resolve(null);
     return apiRequest(SUMMARY_PATH, { signal });
   },
   transactions(signal) {
+    if (!TRANSACTIONS_PATH) return Promise.resolve([]);
     return apiRequest(TRANSACTIONS_PATH, { signal });
   },
 };

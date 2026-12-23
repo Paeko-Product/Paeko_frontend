@@ -10,6 +10,7 @@ const RESEND_COOLDOWN_SECONDS = 60;
 export default function Verify({ user, checking, refreshUser }) {
   const location = useLocation();
   const navigate = useNavigate();
+  const destination = location.state?.destination || '/dashboard';
   const email = location.state?.email || sessionStorage.getItem('paeko_pending_email');
 
   const [digits, setDigits] = useState(Array(CODE_LENGTH).fill(''));
@@ -72,7 +73,7 @@ export default function Verify({ user, checking, refreshUser }) {
       await authApi.verifyOtp(email, code);
       await refreshUser();
       sessionStorage.removeItem('paeko_pending_email');
-      navigate('/dashboard', { replace: true });
+      navigate(destination, { replace: true });
     } catch (verifyError) {
       setError(verifyError.message);
       setDigits(Array(CODE_LENGTH).fill(''));
@@ -102,7 +103,7 @@ export default function Verify({ user, checking, refreshUser }) {
   }
 
   if (!email) return <Navigate to="/signin" replace />;
-  if (!checking && user) return <Navigate to="/dashboard" replace />;
+  if (!checking && user) return <Navigate to={destination} replace />;
 
   return (
     <AuthShell>

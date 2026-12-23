@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { ArrowRight, LockKeyhole, Mail } from 'lucide-react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import AuthShell from '../components/AuthShell.jsx';
 import { authApi } from '../lib/api.js';
 
 export default function SignIn({ user, checking }) {
   const navigate = useNavigate();
+  const destination = useLocation().state?.destination || '/dashboard';
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -21,7 +22,7 @@ export default function SignIn({ user, checking }) {
     try {
       await authApi.requestOtp(normalizedEmail);
       sessionStorage.setItem('paeko_pending_email', normalizedEmail);
-      navigate('/verify', { state: { email: normalizedEmail } });
+      navigate('/verify', { state: { email: normalizedEmail, destination } });
     } catch (requestError) {
       setError(requestError.message);
     } finally {
@@ -30,7 +31,7 @@ export default function SignIn({ user, checking }) {
   }
 
   if (!checking && user) {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to={destination} replace />;
   }
 
   return (

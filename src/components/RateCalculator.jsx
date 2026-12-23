@@ -29,7 +29,7 @@ export default function RateCalculator() {
     <div className="quote-result"><div><span>{side === 'sell' ? 'You could receive' : 'Illustrative cost'}</span><strong>{valid ? naira(quote) : '—'}</strong></div><span className="ngn-tag">NGN</span></div>
     <p className="rate-note">Example rate: 1 {symbol} = {naira(side === 'sell' ? rate.sell : rate.buy)}</p>
     {side === 'buy' && <div className="inline-note"><Info size={16}/>Buying crypto is planned, not available in this prototype.</div>}
-    <a href="#coming-soon" className="btn btn-blue btn-wide">{side === 'sell' ? 'Start selling' : 'Join waitlist'} <ArrowRight size={18}/></a>
+    <button disabled={!valid} onClick={()=>window.location.assign('/trade?' + new URLSearchParams({side,asset:symbol,amount}))} className="btn btn-blue btn-wide">Preview {side === 'sell' ? 'sale' : 'purchase'} <ArrowRight size={18}/></button>
     <p className="calc-disclaimer">Illustrative rates only. Not live quotes or an offer to transact. No funds are accepted.</p>
   </div>;
 }
